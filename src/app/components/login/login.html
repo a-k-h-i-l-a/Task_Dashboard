@@ -1,0 +1,32 @@
+<div class="login-container">
+    <mat-card class="login-card">
+        <div class="login-header">
+            <mat-icon class="login-icon">assignment</mat-icon>
+            <h2>Task Dashboard</h2>
+            <p>Please sign in to continue</p>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Email address</mat-label>
+                <input matInput formControlName="email" placeholder="test@example.com" />
+                <mat-error *ngIf="form.controls.email.invalid && form.controls.email.touched">
+                    Enter a valid email
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Password</mat-label>
+                <input matInput type="password" formControlName="password" placeholder="********" />
+                <mat-error *ngIf="form.controls.password.invalid && form.controls.password.touched">
+                    Minimum 6 characters
+                </mat-error>
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" class="full-width login-btn" type="submit">
+                Sign in
+            </button>
+        </form>
+    </mat-card>
+</div>

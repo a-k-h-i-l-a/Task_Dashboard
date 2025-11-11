@@ -1,0 +1,32 @@
+.full-width {
+    width: 100%;
+}
+
+mat-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+:host ::ng-deep .mat-mdc-dialog-container {
+    color: black !important;
+}
+
+input[matInput],
+textarea[matInput],
+mat-select {
+    color: black !important;
+}
+
+.mat-mdc-text-field-wrapper {
+    background-color: transparent !important;
+    border-radius: 6px;
+}
+
+.mat-mdc-form-field-label {
+    color: black !important;
+}
+
+.mat-mdc-select-value {
+    color: black !important;
+}

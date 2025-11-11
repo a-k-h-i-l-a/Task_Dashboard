@@ -1,0 +1,46 @@
+<div class="header">
+    <h2>Task Dashboard</h2>
+    <button class="logout-btn" (click)="logout()">
+        Logout <span class="icon">⎋</span>
+    </button>
+</div>
+
+<div class="controls">
+    <input class="search-input" placeholder="Search by title..." [(ngModel)]="search" />
+
+    <select class="status-filter" [(ngModel)]="statusFilter">
+        <option>All Statuses</option>
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+    </select>
+
+    <select class="sort-dropdown" [(ngModel)]="sortOption">
+        <option>Sort by Due Date (Asc)</option>
+        <option>Sort by Due Date (Desc)</option>
+        <option>Sort by Priority</option>
+    </select>
+
+    <button class="add-btn" (click)="openAddDialog()">+ Add Task</button>
+</div>
+
+<div class="task-list">
+    <div class="task-card" *ngFor="let task of filteredTasks; let i = index">
+        <div class="task-left">
+            <input type="checkbox" class="task-checkbox" />
+            <div class="task-info">
+                <h3 class="task-title">{{ task.title }}</h3>
+                <p class="task-description">{{ task.description }}</p>
+            </div>
+        </div>
+
+        <div class="task-right">
+            <span class="badge" [ngClass]="task.priority.toLowerCase()">
+                {{ task.priority }}
+            </span>
+            <span class="due-date">{{ task.dueDate }}</span>
+            <button class="icon-btn edit-btn" (click)="editTask(i)">✎</button>
+            <button class="icon-btn delete-btn" (click)="deleteTask(i)">🗑</button>
+        </div>
+    </div>
+</div>
